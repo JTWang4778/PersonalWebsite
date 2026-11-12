@@ -1,6 +1,6 @@
 ---
 title: Hello, World
-date: 2026-11-12
+date: 2025-11-12
 summary: 网站上线的第一篇文章，也是一篇占位文章，之后替换成正式内容。
 tags: [随笔]
 ---
@@ -16,7 +16,7 @@ tags: [随笔]
 ```yaml
 ---
 title: 文章标题
-date: 2026-11-12
+date: 2025-11-12
 summary: 一句话摘要，显示在列表和搜索引擎结果里。
 tags: [标签一, 标签二]
 draft: false
