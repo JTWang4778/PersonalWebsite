@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import GameCard from '../components/GameCard.astro';
+import ContactList from '../components/ContactList.astro';
+import { AUTHOR, HOME_RECENT_POSTS } from '../config';
+import { getGames, getPosts } from '../lib/content';
+
+const posts = (await getPosts()).slice(0, HOME_RECENT_POSTS);
+const allGames = await getGames();
+const featured = allGames.filter((game) => game.data.featured);
+const games = (featured.length > 0 ? featured : allGames).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <p class="hero-cmd mono"><span class="accent">$</span> whoami</p>
+    <h1 class="hero-name">{AUTHOR.name}</h1>
+    <p class="hero-tagline mono">{AUTHOR.tagline}</p>
+    <div class="hero-bio">
+      {AUTHOR.bio.map((line) => <p>{line}</p>)}
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="/resume/">查看简历</a>
+      <a class="btn" href="/posts/">读文章</a>
+      <a class="btn" href="/games/">玩游戏</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title"><span>最近文章</span><a href="/posts/">全部 →</a></h2>
+    {posts.length > 0 ? <PostList posts={posts} /> : <p class="muted mono">还没有文章。</p>}
+  </section>
+
+  {
+    games.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">
+          <span>游戏</span>
+          <a href="/games/">全部 →</a>
+        </h2>
+        <ul class="home-games">
+          {games.map((game) => (
+            <li>
+              <GameCard game={game} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="section" id="contact">
+    <h2 class="section-title"><span>联系我</span></h2>
+    <ContactList />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .hero-cmd {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .hero-name {
+    margin-top: 0.25rem;
+    font-size: 2.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-tagline {
+    margin-top: 0.25rem;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+
+  .hero-bio {
+    margin-top: 1.25rem;
+  }
+
+  .hero-bio p + p {
+    margin-top: 0.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .home-games {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .hero-name {
+      font-size: 2.75rem;
+    }
+
+    .home-games {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

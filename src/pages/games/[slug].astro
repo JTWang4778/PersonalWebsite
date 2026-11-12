@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import '../../styles/prose.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameFrame from '../../components/GameFrame.astro';
+import { formatDate, getGames } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const games = await getGames();
+  return games.map((game) => ({ params: { slug: game.id }, props: { game } }));
+}) satisfies GetStaticPaths;
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+const { title, summary, date } = game.data;
+---
+
+<BaseLayout title={title} description={summary} wide>
+  <header class="game-header">
+    <h1 class="page-title">{title}</h1>
+    <p class="muted">
+      {summary}
+      <span class="mono game-date">{formatDate(date)}</span>
+    </p>
+  </header>
+
+  <GameFrame game={game} />
+
+  <div class="prose game-notes">
+    <Content />
+  </div>
+
+  <p class="back"><a class="mono" href="/games/">cd ../games</a></p>
+</BaseLayout>
+
+<style>
+  .game-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .game-date {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .game-notes {
+    max-width: var(--width-text);
+    margin-top: 2.5rem;
+  }
+
+  .back {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+  }
+</style>

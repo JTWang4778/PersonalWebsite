@@ -1,0 +1,44 @@
+---
+import { CONTACTS } from '../config';
+---
+
+<ul class="contact-list mono">
+  {
+    CONTACTS.map((item) => (
+      <li>
+        <span class="contact-label">{item.label}</span>
+        <a href={item.href} rel={item.href.startsWith('http') ? 'me noopener' : undefined}>
+          {item.text ?? item.href}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .contact-list {
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block: 0.2rem;
+  }
+
+  .contact-label {
+    min-width: 5rem;
+    color: var(--muted);
+  }
+
+  .contact-label::after {
+    content: ':';
+  }
+
+  .contact-list a {
+    overflow-wrap: anywhere;
+  }
+</style>

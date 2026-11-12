@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面不存在" description="你访问的页面不存在。">
+  <section class="not-found">
+    <p class="code mono">404</p>
+    <pre class="terminal"><span class="accent">$</span> cd <span class="path">this-page</span>
+bash: cd: <span class="path">this-page</span>: No such file or directory</pre>
+    <p>你访问的页面不存在，可能已经被移走，或者地址输错了。</p>
+    <p class="actions">
+      <a class="btn btn--primary" href="/">cd ~</a>
+      <a class="btn" href="/posts/">看看文章</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-top: 2rem;
+  }
+
+  .code {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .terminal {
+    margin-block: 1.5rem;
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+</style>
+
+<script>
+  let path = location.pathname;
+  try {
+    path = decodeURI(path);
+  } catch {}
+  document.querySelectorAll('.terminal .path').forEach((el) => {
+    el.textContent = path;
+  });
+</script>

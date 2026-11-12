@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="文章" description="技术笔记和随想。">
+  <h1 class="page-title">文章</h1>
+  <p class="page-desc">技术笔记和随想，共 {posts.length} 篇。</p>
+
+  {posts.length > 0 ? <PostList posts={posts} groupByYear /> : <p class="muted mono">还没有文章。</p>}
+</BaseLayout>

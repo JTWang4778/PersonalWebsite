@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameCard from '../../components/GameCard.astro';
+import { getGames } from '../../lib/content';
+
+const games = await getGames();
+---
+
+<BaseLayout title="游戏" description="业余时间写的 HTML 小游戏，打开浏览器就能玩。" wide>
+  <h1 class="page-title">游戏</h1>
+  <p class="page-desc">业余时间写的 HTML 小游戏，打开浏览器就能玩。</p>
+
+  {
+    games.length > 0 ? (
+      <ul class="game-grid">
+        {games.map((game) => (
+          <li>
+            <GameCard game={game} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted mono">还没有游戏。</p>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+</style>

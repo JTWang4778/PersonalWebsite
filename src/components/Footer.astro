@@ -1,0 +1,59 @@
+---
+import { AUTHOR, CONTACTS } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container container--wide footer-inner mono">
+    <p>
+      {`© ${year} ${AUTHOR.name}`}
+      <span class="muted">· built with Astro</span>
+    </p>
+    <ul class="footer-links">
+      {
+        CONTACTS.map((item) => (
+          <li>
+            <a href={item.href} rel={item.href.startsWith('http') ? 'me noopener' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="#main">↑ 顶部</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+</style>

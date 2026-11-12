@@ -1,0 +1,76 @@
+---
+import { formatDate, type Post } from '../lib/content';
+
+interface Props {
+  posts: Post[];
+  /** 按年份分组显示 */
+  groupByYear?: boolean;
+}
+
+const { posts, groupByYear = false } = Astro.props;
+
+const groups = groupByYear
+  ? Object.entries(
+      Object.groupBy(posts, (post) => String(post.data.date.getUTCFullYear())),
+    ).sort(([a], [b]) => Number(b) - Number(a))
+  : [['', posts] as const];
+---
+
+{
+  groups.map(([year, items]) => (
+    <section class="post-group">
+      {year && <h2 class="post-year mono">{year}</h2>}
+      <ul class="post-list">
+        {items?.map((post) => (
+          <li class="post-item">
+            <time class="post-date mono" datetime={post.data.date.toISOString()}>
+              {groupByYear ? formatDate(post.data.date).slice(5) : formatDate(post.data.date)}
+            </time>
+            <a class="post-link" href={`/posts/${post.id}/`}>
+              {post.data.title}
+            </a>
+            {post.data.draft && <span class="tag">草稿</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .post-group + .post-group {
+    margin-top: 2rem;
+  }
+
+  .post-year {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .post-list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.4rem;
+  }
+
+  .post-date {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .post-link {
+    color: var(--fg);
+  }
+
+  .post-link:hover {
+    color: var(--accent);
+  }
+</style>
