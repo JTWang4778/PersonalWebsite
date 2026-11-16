@@ -5,7 +5,7 @@ date: 2026-11-12
 entry: /play/neon-core-3d/index.html
 cover: /play/neon-core-3d/cover.jpg
 aspectRatio: 16 / 9
-controls: [mouse, touch]
+controls: [mouse]
 featured: true
 ---
 
@@ -20,10 +20,10 @@ Neon Core，中文叫霓虹核心，是一个用 Three.js 做的 3D 场景，模
 
 ## 操作
 
-| 操作 | 鼠标 | 触屏 |
-| --- | --- | --- |
-| 旋转视角 | 按住拖动 | 单指拖动 |
-| 缩放 | 滚轮 | 双指捏合 |
-| 脉冲 | 点击画面 | 轻点画面 |
+| 操作 | 鼠标 |
+| --- | --- |
+| 旋转视角 | 按住拖动 |
+| 缩放 | 滚轮 |
+| 脉冲 | 点击画面 |
 
 

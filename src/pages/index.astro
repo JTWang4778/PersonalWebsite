@@ -99,10 +99,14 @@ const games = (featured.length > 0 ? featured : allGames).slice(0, 3);
 
   .home-games {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding: 0;
     list-style: none;
+  }
+
+  .home-games > li {
+    min-width: 0;
   }
 
   @media (min-width: 640px) {
@@ -111,7 +115,7 @@ const games = (featured.length > 0 ? featured : allGames).slice(0, 3);
     }
 
     .home-games {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

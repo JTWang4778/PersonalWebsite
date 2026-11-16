@@ -7,28 +7,32 @@ export interface ContactLink {
 
 export const SITE = {
   /** 浏览器标题后缀和页头左侧显示的名字 */
-  title: '待填写的站点名',
+  title: 'JackWang',
   description: '一个程序员的个人网站：简历、文章和自己写的小游戏。',
   /** 页头提示符里的用户名，例如 ~/wjt */
-  handle: 'wjt',
+  handle: 'JackWang',
   lang: 'zh-CN',
 };
 
 export const AUTHOR = {
-  name: '你的名字',
+  name: 'JackWang',
   /** 一句话定位 */
-  tagline: '多年经验的程序员 · 待填写方向',
+  tagline: 'iOS 开发者 · 正在探索 AI 全栈',
   /** 首页简介，两三句话即可 */
   bio: [
-    '这里写一段简短的自我介绍：现在在做什么、擅长什么、关注什么。',
-    '完整经历见简历页，平时的思考写在文章里，闲暇时写的小游戏也放在这里。',
+    '我是一名以 iOS 开发为主的开发者，也有 Flutter 跨平台和 Java 后端开发经验，做过应用从 0 到 1 的技术选型、架构搭建与上线维护。',
+    '目前正在向 AI 全栈方向拓展。完整介绍见简历页，平时的整理写在文章里，闲暇时写的小游戏也放在这里。',
   ],
 };
 
 /** 联系方式：只显示填写了的条目 */
 export const CONTACTS: ContactLink[] = [
-  { label: 'Email', href: 'mailto:you@example.com', text: 'you@example.com' },
-  { label: 'GitHub', href: 'https://github.com/your-name', text: 'github.com/your-name' },
+  {
+    label: 'Email',
+    href: 'mailto:coderjintaowang@gmail.com',
+    text: 'coderjintaowang@gmail.com',
+  },
+  { label: 'GitHub', href: 'https://github.com/JTWang4778', text: 'github.com/JTWang4778' },
 ];
 
 export const NAV = [

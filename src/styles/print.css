@@ -51,8 +51,19 @@
   pre,
   blockquote,
   img,
-  .resume-item {
+  .skill-group,
+  .domain-card,
+  .exploring {
     break-inside: avoid;
+  }
+
+  .section-title {
+    border-bottom-color: #ccc;
+  }
+
+  .tag {
+    color: #000;
+    border-color: #bbb;
   }
 
   .prose pre {

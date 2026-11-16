@@ -5,7 +5,7 @@ date: 2026-11-12
 entry: /play/neon-rush/index.html
 cover: /play/neon-rush/cover.jpg
 aspectRatio: 16 / 9
-controls: [keyboard, mouse, touch]
+controls: [keyboard, mouse]
 featured: true
 ---
 
@@ -17,10 +17,10 @@ Neon Rush，中文叫霓虹穿梭，是一个玩法直接的网页小游戏。�
 
 ## 操作
 
-| 操作 | 键盘 | 鼠标 / 触屏 |
+| 操作 | 键盘 | 鼠标 |
 | --- | --- | --- |
-| 移动 | `W` `A` `S` `D` 或方向键 | 移动鼠标，或在画面上拖动 |
-| 闪现 | 空格 | 点击画面，或点右下角按钮 |
+| 移动 | `W` `A` `S` `D` 或方向键 | 移动鼠标 |
+| 闪现 | 空格 | 点击画面 |
 | 开始 / 重开 | 空格或回车 | 点击开始 |
 | 暂停 | `P` 或 `Esc` | |
 | 音效 | `M` | 点击音效按钮 |
