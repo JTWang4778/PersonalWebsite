@@ -19,12 +19,12 @@ export interface Resume {
   skills: SkillGroup[];
   /** 做过的业务方向 */
   domains: Domain[];
-  /** 正在探索 */
+  /** 兴趣 */
   exploring: string;
 }
 
 export const RESUME: Resume = {
-  headline: 'iOS 开发者 · 正在探索 AI 全栈',
+  headline: 'iOS 开发者 · 关注智能硬件与前沿大模型',
   summary:
     '我是一名以 iOS 开发为主的开发者，也有 Flutter 跨平台和 Java 后端开发经验。做过应用从 0 到 1 的技术选型、架构搭建与上线维护，关注交互体验、性能优化，以及代码的可测试性和复用性。',
   skills: [
@@ -68,5 +68,5 @@ export const RESUME: Resume = {
     },
   ],
   exploring:
-    '目前，我正在向 AI 全栈开发方向努力，在已有移动端与后端经验的基础上，逐步拓展 Web 开发与 AI 应用能力。希望把客户端、服务端和 AI 能力结合起来，独立完成从想法验证到产品交付的过程。',
+    '我对智能硬件和前沿大模型比较感兴趣，有空闲时间会学习这方面的知识。',
 };
