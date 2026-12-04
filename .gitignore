@@ -17,3 +17,6 @@ npm-debug.log*
 
 # Netlify
 .netlify/
+
+# 本地笔记，不发布
+Docs/
