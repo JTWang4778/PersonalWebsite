@@ -9,9 +9,12 @@ interface Props {
   newer?: Post;
   /** 更早的一篇 */
   older?: Post;
+  /** 返回列表的地址，新闻汇总为 /news/ */
+  listHref?: string;
 }
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, listHref = '/posts/' } = Astro.props;
+const listName = listHref.replaceAll('/', '') || 'posts';
 const { title, summary, date, updated, tags, draft } = post.data;
 const minutes = readingMinutes(post.body);
 ---
@@ -54,7 +57,7 @@ const minutes = readingMinutes(post.body);
     </div>
   </article>
 
-  <nav class="post-nav no-print" aria-label="文章导航">
+  <nav class="post-nav no-print" aria-label={listName === 'news' ? '新闻导航' : '文章导航'}>
     {
       newer ? (
         <a class="post-nav-link" href={`/posts/${newer.id}/`}>
@@ -77,7 +80,7 @@ const minutes = readingMinutes(post.body);
     }
   </nav>
 
-  <p class="back no-print"><a class="mono" href="/posts/">cd ../posts</a></p>
+  <p class="back no-print"><a class="mono" href={listHref}>cd ../{listName}</a></p>
 </BaseLayout>
 
 <style>

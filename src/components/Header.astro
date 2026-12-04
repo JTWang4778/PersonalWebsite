@@ -2,11 +2,18 @@
 import ThemeToggle from './ThemeToggle.astro';
 import { NAV, SITE } from '../config';
 
-const pathname = Astro.url.pathname;
+const pathname = decodeURI(Astro.url.pathname);
+const newsDetail = /\/posts\/ai新闻汇总-/i.test(pathname);
+
+function matches(path: string) {
+  return pathname === path || pathname.startsWith(path) || `${pathname}/` === path;
+}
 
 function isActive(path: string) {
   if (path === '/') return pathname === '/';
-  return pathname === path || pathname.startsWith(path) || `${pathname}/` === path;
+  if (path === '/posts/') return !newsDetail && matches(path);
+  if (path === '/news/') return newsDetail || matches(path);
+  return matches(path);
 }
 
 const current = NAV.find((item) => item.path !== '/' && isActive(item.path));

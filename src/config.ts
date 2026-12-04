@@ -38,6 +38,7 @@ export const CONTACTS: ContactLink[] = [
 export const NAV = [
   { label: '首页', path: '/', cmd: '~' },
   { label: '文章', path: '/posts/', cmd: '~/posts' },
+  { label: '新闻汇总', path: '/news/', cmd: '~/news' },
   { label: '游戏', path: '/games/', cmd: '~/games' },
   { label: '简历', path: '/resume/', cmd: '~/resume' },
 ];

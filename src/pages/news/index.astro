@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+---
+
+<BaseLayout title="新闻汇总" description="每日 AI 新闻汇总。">
+  <h1 class="page-title">新闻汇总</h1>
+  <p class="page-desc">每日 AI 新闻汇总，共 {news.length} 篇。</p>
+
+  {news.length > 0 ? <PostList posts={news} groupByYear /> : <p class="muted mono">还没有新闻汇总。</p>}
+</BaseLayout>

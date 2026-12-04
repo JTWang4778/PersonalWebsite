@@ -3,10 +3,29 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Post = CollectionEntry<'posts'>;
 export type Game = CollectionEntry<'games'>;
 
-/** 按日期倒序；正式构建时排除草稿 */
-export async function getPosts(): Promise<Post[]> {
+/** 每日新闻汇总的文件名前缀。内容 id 会把英文转成小写 */
+const NEWS_ID_PREFIX = 'ai新闻汇总-';
+
+export function isNews(post: Pick<Post, 'id'>): boolean {
+  return post.id.toLowerCase().startsWith(NEWS_ID_PREFIX);
+}
+
+/** 已发布内容，按日期倒序；正式构建时排除草稿 */
+async function getPublished(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+/** 自己写的文章，按日期倒序 */
+export async function getPosts(): Promise<Post[]> {
+  const posts = await getPublished();
+  return posts.filter((post) => !isNews(post));
+}
+
+/** 新闻汇总，按日期倒序 */
+export async function getNews(): Promise<Post[]> {
+  const posts = await getPublished();
+  return posts.filter((post) => isNews(post));
 }
 
 /** 精选在前，其余按日期倒序 */
